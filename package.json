@@ -1,0 +1,23 @@
+{
+  "name": "leadleak-cloud",
+  "version": "0.2.0",
+  "description": "Local-first GoHighLevel CRM signal auditing web app, showcase, Cloudflare Worker, and MCP server.",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/engine.test.mjs && node tests/worker.test.mjs",
+    "test:stress": "node tests/stress.test.mjs",
+    "test:worker": "node tests/worker.test.mjs",
+    "mcp": "node mcp/server.mjs",
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy"
+  },
+  "keywords": [
+    "crm",
+    "gohighlevel",
+    "audit",
+    "mcp",
+    "cloudflare-workers",
+    "local-first"
+  ],
+  "license": "MIT"
+}

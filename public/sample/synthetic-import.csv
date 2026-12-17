@@ -1,0 +1,4 @@
+Contact ID,Contact Name,Email,Phone,Assigned To,Opportunity Status,Pipeline Stage,Monetary Value,Created At,Last Activity
+TEST-001,Demo Contact A,democontacta@example.test,5550000001,,Open,Qualified,3000,2026-10-05,
+TEST-002,Demo Contact B,democontactb@example.test,5550000002,Advisor One,Open,Proposal,2000,2026-10-08,2026-10-21
+TEST-003,Demo Contact C,democontactc@example.test,5550000003,Advisor Two,Won,Won,1500,2026-10-15,2026-11-05

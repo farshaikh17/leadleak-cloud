@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LeadLeak — local-first CRM signal auditing for GoHighLevel consultants, agencies, and MCP agents.">
+  <title>LeadLeak · Revenue leakage signals</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo">L<span class="logo-dot">.</span></span>
+      <span>LeadLeak <small>LABS</small></span>
+    </div>
+    <div class="workspace-label">YOUR WORKSPACE</div>
+    <div class="workspace">
+      <span class="workspace-avatar">LL</span>
+      <div>Consultant workspace<small>Private · local browser</small></div>
+      <span class="chevron">⌄</span>
+    </div>
+    <div class="sidebar-label">NAVIGATION</div>
+    <nav aria-label="Main navigation">
+      <a class="nav active" href="#showcase" data-view="showcase" id="navShowcase"><span>✨</span> Product showcase</a>
+      <a class="nav" href="#overview" data-view="workspace" id="navOverview"><span>◫</span> Audit workspace</a>
+      <a class="nav" href="#findings" data-view="workspace" id="navFindings"><span>◎</span> Risk signals <span id="navBadge" class="nav-number">0</span></a>
+      <a class="nav" href="#import" data-view="workspace" id="navImport"><span>⇧</span> Import data</a>
+      <a class="nav" href="#mcp" data-view="mcp" id="navMcp"><span>🔌</span> MCP &amp; Edge API</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="private">
+        <span class="private-mark">●</span> LOCAL-FIRST MODE
+        <p>Your records stay in this browser tab. No uploads, telemetry, or AI API calls.</p>
+      </div>
+      <div class="signature">LeadLeak Cloud <span>v0.2</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbCurrent">Product showcase</strong></div>
+      <div class="topactions">
+        <span class="mode"><i></i><span id="modeLabel">Sample data</span></span>
+        <label class="currency-control">
+          <span>Currency</span>
+          <select id="currencySelect" aria-label="Currency of imported pipeline values">
+            <option value="USD">USD</option>
+            <option value="INR">INR</option>
+            <option value="GBP">GBP</option>
+            <option value="EUR">EUR</option>
+            <option value="AED">AED</option>
+          </select>
+        </label>
+        <button class="ghost small" id="copyShareBtn" title="Copy shareable link">🔗 Share</button>
+        <button class="ghost small" id="howBtn">How it works <span>↗</span></button>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         VIEW 1: SHOW-OFF / PRODUCT SHOWCASE SCREEN
+         ========================================================= -->
+    <section class="content view-panel" id="showcaseView">
+      <div class="showcase-hero">
+        <div class="showcase-hero-copy">
+          <div class="eyebrow">LOCAL-FIRST GOHIGHLEVEL PIPELINE DIAGNOSTIC</div>
+          <h1>Stop losing leads in the cracks — <em>audit any CRM export in 3 seconds.</em></h1>
+          <p class="subtitle">
+            Drop in a GoHighLevel Contacts or Opportunities CSV. LeadLeak runs 8 deterministic hygiene checks
+            directly in your browser's memory — surfacing unassigned leads, stale follow-ups, orphan deals,
+            and duplicates with exact row provenance. <strong>Zero data leaves your device.</strong>
+          </p>
+          <div class="showcase-cta-row">
+            <button id="btnLaunchDemo" class="primary">▶ Launch Interactive Demo</button>
+            <button id="btnStartTour" class="secondary-btn">🧭 60-Second Guided Pitch</button>
+            <button id="btnShowcaseImport" class="secondary-btn">⇧ Audit Your Own CSV</button>
+            <button id="btnShowcaseMcp" class="ghost small">🔌 Connect MCP</button>
+          </div>
+          <div class="trust-strip">
+            <span>✓ 100% In-Browser Memory</span>
+            <span>✓ No CRM Login Required</span>
+            <span>✓ Formula-Injection Safe</span>
+            <span>✓ Antigravity &amp; Cloud MCP Ready</span>
+          </div>
+        </div>
+
+        <div class="showcase-preview-card">
+          <div class="overline">LIVE DEMO SNAPSHOT</div>
+          <div class="preview-stat-grid">
+            <div class="preview-stat">
+              <span class="preview-stat-label">SAMPLE RECORDS</span>
+              <strong id="showcaseRecords">13</strong>
+            </div>
+            <div class="preview-stat">
+              <span class="preview-stat-label">SIGNALS DETECTED</span>
+              <strong id="showcaseSignals">20</strong>
+            </div>
+            <div class="preview-stat accent">
+              <span class="preview-stat-label">FLAGGED PIPELINE</span>
+              <strong id="showcaseValue">$41,400</strong>
+            </div>
+            <div class="preview-stat">
+              <span class="preview-stat-label">AUDIT TIME</span>
+              <strong>&lt; 50ms</strong>
+            </div>
+          </div>
+          <div class="preview-example">
+            <div class="preview-example-head">
+              <span class="pill high">High Priority</span>
+              <span>Row 2 · Jordan Lee</span>
+            </div>
+            <p><strong>Unassigned lead + No activity recorded</strong> — $5,400 deal in <em>Qualified</em> stage for 32 days with blank owner.</p>
+            <div class="provenance-tag">Rule: <code>unassigned-lead</code> · Field(s): Assigned To</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="comparison-grid">
+        <article class="panel comparison-card before">
+          <div class="overline">WITHOUT LEADLEAK</div>
+          <h3>3–4 hours of manual Smart List clicking</h3>
+          <ul>
+            <li>Cross-referencing Contacts vs. Opportunities spreadsheets by hand</li>
+            <li>Guessing which deals have no assigned rep or missing contact info</li>
+            <li>Asking prospects to email sensitive customer CSVs (trust blocker)</li>
+          </ul>
+        </article>
+        <article class="panel comparison-card after">
+          <div class="overline">WITH LEADLEAK</div>
+          <h3>3-second deterministic audit &amp; action queue</h3>
+          <ul>
+            <li>Prospect runs the audit in their own browser tab — zero data uploaded</li>
+            <li>Correlates Contacts &amp; Opportunities via stable Contact IDs automatically</li>
+            <li>Exports a prioritized, formula-safe CSV action plan for sales reps</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="panel rules-showcase">
+        <div class="panel-heading">
+          <div>
+            <div class="overline">DETERMINISTIC ENGINE · ZERO AI HALLUCINATIONS</div>
+            <h2>8 Hygiene Signals LeadLeak Catches Automatically</h2>
+          </div>
+          <button id="btnRulesToWorkspace" class="secondary-btn">Inspect Live Queue →</button>
+        </div>
+        <div class="rules-grid">
+          <div class="rule-card">
+            <div class="rule-card-head"><span class="pill high">High</span><code>unassigned-lead</code></div>
+            <h4>Unassigned Lead</h4>
+            <p>Open opportunity or lead has a blank owner column.</p>
+          </div>
+          <div class="rule-card">
+            <div class="rule-card-head"><span class="pill high">High</span><code>no-activity-recorded</code></div>
+            <h4>No Activity Recorded</h4>
+            <p>Created 3+ days ago with blank activity (skipped if column is absent).</p>
+          </div>
+          <div class="rule-card">
+            <div class="rule-card-head"><span class="pill high">High</span><code>missing-contact-method</code></div>
+            <h4>Missing Contact Method</h4>
+            <p>Both Email and Phone fields are blank on an open record.</p>
+          </div>
+          <div class="rule-card">
+            <div class="rule-card-head"><span class="pill high">High</span><code>missing-contact-identifier</code></div>
+            <h4>Missing Contact ID</h4>
+            <p>Opportunity in dual-file export lacks a Contact ID join key.</p>
+          </div>
+          <div class="rule-card">
+            <div class="rule-card-head"><span class="pill medium">Medium</span><code>stale-followup</code></div>
+            <h4>Stale Follow-up</h4>
+            <p>Latest recorded activity is 14+ days old on an open deal.</p>
+          </div>
+          <div class="rule-card">
+            <div class="rule-card-head"><span class="pill medium">Medium</span><code>long-open-opportunity</code></div>
+            <h4>Long-Open Opportunity</h4>
+            <p>Deal in an active stage created 21+ days ago without closing.</p>
+          </div>
+          <div class="rule-card">
+            <div class="rule-card-head"><span class="pill medium">Medium</span><code>unlinked-opportunity</code></div>
+            <h4>Orphan Opportunity</h4>
+            <p>Deal references a Contact ID missing from the Contacts CSV.</p>
+          </div>
+          <div class="rule-card">
+            <div class="rule-card-head"><span class="pill medium">Medium</span><code>multiple-open-deals</code></div>
+            <h4>Multi-Deal &amp; Duplicates</h4>
+            <p>Flags contacts with multiple open deals or duplicate email/phone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: AUDIT WORKSPACE SCREEN
+         ========================================================= -->
+    <div class="content view-panel" id="workspaceView" style="display:none;">
+      <div id="overview">
+        <div id="pitchTourBanner" class="tour-banner" style="display:none;">
+          <div class="tour-step-badge" id="tourStepBadge">PITCH STEP 1 OF 3</div>
+          <div class="tour-copy">
+            <strong id="tourTitle">Show the Associated Pipeline Value</strong>
+            <p id="tourDesc">Point to the $41,400 card: this is open, flagged pipeline value needing review — never claimed as verified lost revenue.</p>
+          </div>
+          <div class="tour-controls">
+            <button id="btnTourNext" class="primary">Next Step →</button>
+            <button id="btnTourClose" class="ghost small">End Tour</button>
+          </div>
+        </div>
+
+        <div class="eyebrow">REVENUE OPERATIONS INTELLIGENCE</div>
+        <div class="titlebar">
+          <div>
+            <h1>Find the leads that <em>slip through.</em></h1>
+            <p class="subtitle">Turn a CRM export into an evidence-based follow-up and pipeline hygiene audit.</p>
+          </div>
+          <div class="title-actions">
+            <button id="btnConfigureMappingTop" class="secondary-btn" title="Review column mapping configuration">⚙️ Column mapping</button>
+            <button id="exportTop" class="primary">↓ Export findings</button>
+          </div>
+        </div>
+
+        <div class="notice">
+          <div class="notice-icon">✦</div>
+          <div>
+            <strong>Audit signals, not proven revenue losses.</strong>
+            <p>Findings are screening indicators. Confirm each in HighLevel before contacting anyone or changing their record.</p>
+          </div>
+          <button id="dismissNotice" aria-label="Dismiss note">×</button>
+        </div>
+
+        <div class="metrics" aria-label="Audit summary">
+          <article class="metric">
+            <div class="metric-label">RECORDS REVIEWED <span>↗</span></div>
+            <div class="metric-value" id="totalRecords">—</div>
+            <div class="metric-note" id="totalRecordsNote">Imported CRM rows</div>
+          </article>
+          <article class="metric">
+            <div class="metric-label">RECORDS FLAGGED <span>◇</span></div>
+            <div class="metric-value" id="flaggedRecords">—</div>
+            <div class="metric-note" id="flaggedPct">— of reviewed records</div>
+          </article>
+          <article class="metric">
+            <div class="metric-label">HIGH PRIORITY SIGNALS <span>!</span></div>
+            <div class="metric-value" id="highCount">—</div>
+            <div class="metric-note">May need prompt review</div>
+          </article>
+          <article class="metric accent">
+            <div class="metric-label">ASSOCIATED PIPELINE VALUE <span>↗</span></div>
+            <div class="metric-value" id="pipelineValue">—</div>
+            <div class="metric-note">Open, flagged rows · not lost revenue or FX-converted</div>
+          </article>
+        </div>
+
+        <div class="overview-grid">
+          <section class="panel breakdown">
+            <div class="panel-heading">
+              <div>
+                <div class="overline">SIGNAL OVERVIEW</div>
+                <h2>Where attention is needed</h2>
+              </div>
+              <span class="panel-meta" id="signalTotal">0 signals</span>
+            </div>
+            <div id="riskBars" class="risk-bars"></div>
+          </section>
+
+          <section class="panel side-panel" id="import">
+            <div class="panel-heading">
+              <div>
+                <div class="overline">GET STARTED</div>
+                <h2>Bring your own data</h2>
+              </div>
+              <span class="file-icon">⇧</span>
+            </div>
+            <p>Import CSV exports from HighLevel. Processed entirely in memory; nothing is uploaded.</p>
+
+            <div class="import-tabs" role="tablist">
+              <button class="import-tab active" id="tabSingle" role="tab" aria-selected="true">Single Combined CSV</button>
+              <button class="import-tab" id="tabDual" role="tab" aria-selected="false">Separate Contacts &amp; Deals</button>
+            </div>
+
+            <!-- Single CSV Dropzone -->
+            <div id="containerSingle">
+              <label class="dropzone" for="fileInput" id="dropzone">
+                <input type="file" accept=".csv,text/csv" id="fileInput">
+                <span class="upload-icon">⇧</span>
+                <b>Choose CSV file</b>
+                <small>or drop it here · Max 5 MB</small>
+              </label>
+            </div>
+
+            <!-- Dual CSV Dropzones -->
+            <div id="containerDual" style="display:none;">
+              <div class="dual-dropzones">
+                <label class="dropzone" for="fileInputContacts" id="dropzoneContacts">
+                  <input type="file" accept=".csv,text/csv" id="fileInputContacts">
+                  <span class="upload-icon">1</span>
+                  <b>1. Contacts export CSV</b>
+                  <small id="contactsFileLabel">Choose or drop Contacts smart list</small>
+                </label>
+
+                <label class="dropzone" for="fileInputOpps" id="dropzoneOpps">
+                  <input type="file" accept=".csv,text/csv" id="fileInputOpps">
+                  <span class="upload-icon">2</span>
+                  <b>2. Opportunities export CSV</b>
+                  <small id="oppsFileLabel">Choose or drop Opportunities smart list</small>
+                </label>
+              </div>
+              <button id="btnStartDualAudit" class="primary" style="width:100%;margin-top:6px;" disabled>Review Mappings &amp; Audit</button>
+            </div>
+
+            <div id="uploadStatus" class="upload-status" role="status">Demo data is loaded to demonstrate the audit.</div>
+
+            <div class="import-actions">
+              <button id="resetDemo" class="textbutton">↺ Reload demo data</button>
+              <button id="btnConfigureMapping" class="textbutton">⚙️ Configure column mapping</button>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel findings" id="findings">
+          <div class="panel-heading findings-heading">
+            <div>
+              <div class="overline">ACTIONABLE REVIEW QUEUE</div>
+              <h2>Records needing attention <span class="count-tag" id="findingsCount">0</span></h2>
+            </div>
+            <div class="filters">
+              <label class="search">
+                <span>⌕</span>
+                <input id="searchBox" type="search" placeholder="Search records…" aria-label="Search records">
+              </label>
+              <select id="severityFilter" aria-label="Filter by severity">
+                <option value="all">All priorities</option>
+                <option value="high">High priority</option>
+                <option value="medium">Medium priority</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>RECORD</th>
+                  <th>ISSUE IDENTIFIED</th>
+                  <th>PRIORITY</th>
+                  <th>STAGE / OWNER</th>
+                  <th class="money">VALUE</th>
+                  <th>RECOMMENDED ACTION &amp; PROVENANCE</th>
+                </tr>
+              </thead>
+              <tbody id="findingsBody"></tbody>
+            </table>
+          </div>
+          <div class="tablefoot">
+            <span id="rowCount">Showing 0 findings</span>
+            <span>Read-only audit · no CRM changes</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 3: MCP & CLOUDFLARE EDGE API SCREEN
+         ========================================================= -->
+    <section class="content view-panel" id="mcpView" style="display:none;">
+      <div class="eyebrow">MODEL CONTEXT PROTOCOL &amp; EDGE WORKER</div>
+      <div class="titlebar">
+        <div>
+          <h1>Connect <em>Antigravity &amp; Cloud MCP.</em></h1>
+          <p class="subtitle">Run LeadLeak's deterministic CRM audit engine directly from AI agents over Streamable HTTP or local stdio.</p>
+        </div>
+        <button id="btnTestMcp" class="primary">⚡ Test Live MCP Endpoint</button>
+      </div>
+
+      <div class="mcp-grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <div class="overline">CLOUD MCP (STREAMABLE HTTP)</div>
+              <h2>Remote Worker Endpoint</h2>
+            </div>
+            <span class="panel-meta" id="mcpStatusBadge">Checking...</span>
+          </div>
+          <p class="mcp-desc">Connect any Cloud MCP client or Antigravity remote MCP configuration directly to the deployed Cloudflare Worker endpoint:</p>
+          <div class="code-box">
+            <code id="mcpUrlText">https://leadleak.farshaikh17.workers.dev/mcp</code>
+            <button id="btnCopyMcpUrl" class="secondary-btn">Copy URL</button>
+          </div>
+          <div class="overline" style="margin-top:18px;">ANTIGRAVITY / CLAUDE MCP CONFIG (JSON)</div>
+          <pre class="code-block" id="mcpConfigBlock"></pre>
+          <button id="btnCopyMcpConfig" class="secondary-btn" style="margin-top:10px;">📋 Copy MCP Config JSON</button>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <div class="overline">AVAILABLE MCP TOOLS</div>
+              <h2>4 Read-Only Diagnostic Tools</h2>
+            </div>
+            <span class="panel-meta">JSON-RPC 2.0</span>
+          </div>
+          <ul class="mcp-tool-list">
+            <li><code>leadleak_audit_csv</code> — Audits a single combined HighLevel CSV export and returns prioritized findings + rule provenance.</li>
+            <li><code>leadleak_audit_dual_csv</code> — Correlates separate Contacts and Opportunities CSVs on Contact IDs, catching orphan deals and multi-deal contacts.</li>
+            <li><code>leadleak_detect_mapping</code> — Auto-detects HighLevel column headers and reports missing/unmapped fields.</li>
+            <li><code>leadleak_list_rules</code> — Returns all deterministic audit rules, severities, and triggering fields.</li>
+          </ul>
+          <div class="overline" style="margin-top:16px;">LIVE MCP TEST OUTPUT</div>
+          <pre class="code-block" id="mcpTestOutput">Click "Test Live MCP Endpoint" above to verify JSON-RPC 2.0 tools/list.</pre>
+        </article>
+      </div>
+    </section>
+
+    <footer class="main-footer">
+      <span>Made for CRM consultants who prefer evidence over assumptions.</span>
+      <span>LeadLeak © 2026 · Local-First &amp; Edge Ready</span>
+    </footer>
+  </main>
+</div>
+
+<!-- Help Dialog -->
+<dialog id="helpDialog">
+  <div class="dialog-head">
+    <h2>How LeadLeak works</h2>
+    <button class="close" id="closeDialog" aria-label="Close">×</button>
+  </div>
+  <p>LeadLeak reads exported CSVs locally in your browser and screens for record-level pipeline hygiene signals:</p>
+  <ul>
+    <li>Missing assigned owner on open records or opportunities</li>
+    <li>Blank or outdated activity field, if an activity column was provided in the export</li>
+    <li>Missing email and phone on the same contact</li>
+    <li>Long-open opportunities and potential duplicate contacts</li>
+    <li>Missing or unlinked Contact IDs when correlating separate contacts and opportunities exports</li>
+  </ul>
+  <p><strong>Crucial limitations:</strong></p>
+  <ul>
+    <li>A blank CSV field does not prove that an outreach workflow failed or that a lead was never contacted.</li>
+    <li>Absence of an activity column is never assumed to be inactivity.</li>
+    <li>Reported value is the sum of flagged open opportunity records, <strong>never verified lost revenue</strong>.</li>
+  </ul>
+  <p>All data stays in browser memory. Closing the tab discards imported data.</p>
+  <button class="primary" id="dialogOk">Understood</button>
+</dialog>
+
+<!-- Column Mapping Confirmation Dialog -->
+<dialog id="mappingDialog">
+  <div class="dialog-head">
+    <h2>Confirm Column Mappings</h2>
+    <button class="close" id="closeMappingDialog" aria-label="Close">×</button>
+  </div>
+  <p class="mapping-subtitle">Review detected fields before running the audit. Unsupported or missing fields are surfaced without false assumptions.</p>
+
+  <div id="mappingWarnings" class="mapping-warnings"></div>
+  <div id="mappingForms" class="mapping-grid"></div>
+
+  <div class="mapping-dialog-actions">
+    <button class="ghost" id="btnCancelMapping">Cancel</button>
+    <button class="primary" id="btnConfirmMapping">Confirm &amp; Run Audit</button>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
